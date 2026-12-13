@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vajra-pentest"
+version = "0.1.0"
+description = "Vajra — an authorized-use, human-in-the-loop AI web-application penetration-testing orchestrator."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Vajra" }]
+keywords = ["pentest", "security", "ai", "agent", "owasp", "dast"]
+
+# Core deps are grouped so the safety/model layer can be tested without the
+# heavy AI/UI stack installed. Install extras as you reach each phase.
+dependencies = [
+    "pydantic>=2.6",
+]
+
+[project.optional-dependencies]
+# Engine + LLM orchestration
+engine = [
+    "litellm>=1.40",
+    "langgraph>=0.2.0",
+    "langgraph-checkpoint-sqlite>=2.0",
+    "langchain-core>=0.3.0",
+    "mcp>=2.0",
+    "sqlmodel>=0.0.16",
+]
+# Secrets storage
+secrets = [
+    "keyring>=25.0",
+]
+# Native thick client (engine runs on a QThread; no async bridge needed)
+ui = [
+    "PySide6>=6.6",
+]
+# Reporting
+report = [
+    "jinja2>=3.1",
+    "python-docx>=1.1",
+]
+# Tool-side helpers that run inside the MCP servers / containers
+tools = [
+    "httpx>=0.27",
+    "zaproxy>=0.3",
+    "playwright>=1.44",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "pytest-timeout>=2.3",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+vajra = "vajra.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]

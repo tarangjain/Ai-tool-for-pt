@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "demo-target",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m", "http.server", "8009",
+        "-d", "C:\\Users\\KRISHN~1\\AppData\\Local\\Temp\\claude\\C--Users-KRISHNA-sINGH-OneDrive-Desktop-Ai-tool\\c180f3c5-866f-45f8-9f62-789e98439507\\scratchpad\\webroot"
+      ],
+      "port": 8009
+    }
+  ]
+}

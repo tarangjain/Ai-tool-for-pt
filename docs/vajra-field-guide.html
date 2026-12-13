@@ -1,0 +1,481 @@
+<title>Vajra Field Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+  :root {
+    --ground: #f4f5fb;
+    --surface: #ffffff;
+    --surface-2: #edeff8;
+    --border: #e2e4f0;
+    --border-strong: #cfd2e6;
+    --text: #181a27;
+    --muted: #5d6280;
+    --accent: #5b5bd6;
+    --accent-ink: #4842c4;
+    --accent-soft: rgba(91, 91, 214, 0.10);
+    --crit: #c0271d;
+    --high: #dc5a1e;
+    --med: #b98600;
+    --low: #2f8a4e;
+    --info: #4f7fa8;
+    --code-bg: #14151f;
+    --code-surface: #1c1e2b;
+    --code-text: #e7e9f6;
+    --code-muted: #8b90b4;
+    --code-border: #2a2d3f;
+    --shadow: 0 1px 2px rgba(20, 22, 40, 0.04), 0 8px 24px -12px rgba(20, 22, 40, 0.12);
+    --radius: 12px;
+    --maxw: 1180px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #0d0e15;
+      --surface: #161723;
+      --surface-2: #1e2030;
+      --border: #292b3d;
+      --border-strong: #363950;
+      --text: #e9eaf5;
+      --muted: #969bbb;
+      --accent: #8683ee;
+      --accent-ink: #aba8f4;
+      --accent-soft: rgba(134, 131, 238, 0.14);
+      --crit: #ef6459;
+      --high: #f0853f;
+      --med: #e0b23c;
+      --low: #4fc07e;
+      --info: #6fa8d0;
+      --code-bg: #0a0b12;
+      --code-surface: #14151f;
+      --code-border: #262838;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 30px -14px rgba(0, 0, 0, 0.5);
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #0d0e15;
+    --surface: #161723;
+    --surface-2: #1e2030;
+    --border: #292b3d;
+    --border-strong: #363950;
+    --text: #e9eaf5;
+    --muted: #969bbb;
+    --accent: #8683ee;
+    --accent-ink: #aba8f4;
+    --accent-soft: rgba(134, 131, 238, 0.14);
+    --crit: #ef6459;
+    --high: #f0853f;
+    --med: #e0b23c;
+    --low: #4fc07e;
+    --info: #6fa8d0;
+    --code-bg: #0a0b12;
+    --code-surface: #14151f;
+    --code-border: #262838;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 30px -14px rgba(0, 0, 0, 0.5);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    background:
+      radial-gradient(120% 80% at 85% -10%, var(--accent-soft), transparent 60%),
+      var(--surface);
+  }
+  .hero-inner { max-width: var(--maxw); margin: 0 auto; padding: 68px 24px 56px; }
+  .mark {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--accent-ink);
+    padding: 6px 12px; border: 1px solid var(--border-strong); border-radius: 999px;
+    background: var(--surface);
+  }
+  .bolt { width: 15px; height: 15px; display: inline-block; }
+  h1 {
+    font-family: "Archivo", sans-serif; font-weight: 800;
+    font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1.02; letter-spacing: -0.03em;
+    margin: 22px 0 0; text-wrap: balance;
+  }
+  h1 .accent { color: var(--accent); }
+  .lede {
+    font-size: clamp(1.05rem, 2vw, 1.3rem); color: var(--muted);
+    max-width: 40ch; margin: 18px 0 0; line-height: 1.5;
+  }
+  .principle {
+    margin-top: 30px; display: inline-flex; flex-wrap: wrap; align-items: center;
+    gap: 8px 12px; font-family: "IBM Plex Mono", monospace; font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .principle b { color: var(--text); font-weight: 600; }
+  .principle .arrow { color: var(--accent); }
+  .warn {
+    margin-top: 30px; display: flex; gap: 12px; align-items: flex-start;
+    padding: 14px 16px; border-radius: 10px;
+    border: 1px solid color-mix(in srgb, var(--high) 40%, var(--border));
+    background: color-mix(in srgb, var(--high) 9%, var(--surface));
+    max-width: 62ch; font-size: 0.92rem;
+  }
+  .warn b { color: var(--high); }
+
+  /* ---------- layout ---------- */
+  .shell { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 48px; padding: 48px 24px 96px; max-width: var(--maxw); margin: 0 auto; }
+  nav.toc { position: sticky; top: 24px; align-self: start; font-size: 0.9rem; }
+  nav.toc .toc-label { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px 12px; }
+  nav.toc a {
+    display: block; padding: 7px 12px; border-radius: 8px; color: var(--muted);
+    text-decoration: none; border-left: 2px solid transparent; transition: color .15s, background .15s;
+  }
+  nav.toc a:hover { color: var(--text); background: var(--surface-2); }
+  nav.toc a .n { font-family: "IBM Plex Mono", monospace; font-size: 0.8em; color: var(--accent); margin-right: 8px; }
+  main { min-width: 0; }
+
+  section { scroll-margin-top: 24px; }
+  section + section { margin-top: 56px; }
+  .eyebrow { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-ink); display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--accent); display: inline-block; }
+  h2 { font-family: "Archivo", sans-serif; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.02em; margin: 0 0 14px; text-wrap: balance; }
+  h3 { font-family: "Archivo", sans-serif; font-weight: 600; font-size: 1.12rem; letter-spacing: -0.01em; margin: 28px 0 8px; }
+  p { max-width: 68ch; }
+  a { color: var(--accent-ink); }
+  strong { font-weight: 600; }
+  .kicker { color: var(--muted); max-width: 68ch; }
+
+  /* ---------- pipeline ---------- */
+  .spine { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 10px; counter-reset: step; }
+  .spine li {
+    display: grid; grid-template-columns: 34px 1fr; gap: 16px; align-items: start;
+    padding: 15px 18px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; box-shadow: var(--shadow);
+  }
+  .spine li::before {
+    counter-increment: step; content: counter(step, decimal-leading-zero);
+    font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 0.82rem;
+    color: var(--accent); padding-top: 2px;
+  }
+  .spine .st { font-weight: 600; }
+  .spine .sd { color: var(--muted); font-size: 0.92rem; display: block; }
+  .spine code { font-size: 0.82em; }
+
+  /* ---------- phase flow ---------- */
+  .flow { display: grid; gap: 12px; margin-top: 22px; }
+  .phase {
+    display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: baseline;
+    padding: 16px 18px; border: 1px solid var(--border); border-radius: 10px;
+    background: var(--surface); position: relative;
+  }
+  .phase .pname { font-family: "Archivo", sans-serif; font-weight: 700; letter-spacing: -0.01em; font-size: 1.02rem; }
+  .phase .ptools { color: var(--muted); font-size: 0.92rem; }
+  .phase .ptools code { color: var(--text); }
+
+  /* ---------- tables ---------- */
+  .tablewrap { overflow-x: auto; margin-top: 20px; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+  table { border-collapse: collapse; width: 100%; font-size: 0.92rem; background: var(--surface); }
+  th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  thead th { background: var(--surface-2); font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  tbody tr:last-child td { border-bottom: none; }
+  td code { font-size: 0.86em; }
+  .risk { display: inline-block; font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; border: 1px solid; white-space: nowrap; }
+  .risk.safe { color: var(--low); border-color: color-mix(in srgb, var(--low) 45%, transparent); background: color-mix(in srgb, var(--low) 10%, transparent); }
+  .risk.low { color: var(--info); border-color: color-mix(in srgb, var(--info) 45%, transparent); background: color-mix(in srgb, var(--info) 10%, transparent); }
+  .risk.med { color: var(--med); border-color: color-mix(in srgb, var(--med) 45%, transparent); background: color-mix(in srgb, var(--med) 10%, transparent); }
+  .risk.high { color: var(--high); border-color: color-mix(in srgb, var(--high) 45%, transparent); background: color-mix(in srgb, var(--high) 10%, transparent); }
+
+  /* ---------- code ---------- */
+  .term { background: var(--code-bg); border: 1px solid var(--code-border); border-radius: var(--radius); overflow: hidden; margin-top: 20px; box-shadow: var(--shadow); }
+  .term-bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--code-border); background: var(--code-surface); }
+  .term-bar .dot { width: 10px; height: 10px; border-radius: 50%; background: #3a3d52; }
+  .term-bar .tt { margin-left: 8px; font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: 0.06em; color: var(--code-muted); text-transform: uppercase; }
+  pre { margin: 0; padding: 16px 18px; overflow-x: auto; }
+  pre code { font-family: "IBM Plex Mono", monospace; font-size: 0.83rem; line-height: 1.7; color: var(--code-text); }
+  .term .c { color: var(--code-muted); }
+  .term .p { color: var(--accent); }
+  .term .f { color: #e0b23c; }
+  p code, li code, td code, .spine code { font-family: "IBM Plex Mono", monospace; background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; font-size: 0.85em; }
+
+  /* ---------- cards / steps ---------- */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 22px; }
+  .card { border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; background: var(--surface); box-shadow: var(--shadow); }
+  .card .ct { font-family: "Archivo", sans-serif; font-weight: 700; margin-bottom: 6px; }
+  .card p { font-size: 0.92rem; color: var(--muted); margin: 0; max-width: none; }
+  .card .tag { font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-ink); }
+
+  ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 12px; }
+  ol.steps li { display: grid; grid-template-columns: 30px 1fr; gap: 14px; align-items: baseline; max-width: 70ch; }
+  ol.steps li::before { counter-increment: s; content: counter(s); font-family: "Archivo", sans-serif; font-weight: 700; color: var(--surface); background: var(--accent); width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-size: 0.85rem; }
+
+  .callout { margin-top: 22px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 10px 10px 0; padding: 14px 18px; font-size: 0.94rem; max-width: 70ch; }
+  .callout b { color: var(--accent-ink); }
+
+  footer { border-top: 1px solid var(--border); background: var(--surface); }
+  footer .wrap { padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; align-items: center; color: var(--muted); font-size: 0.86rem; }
+  footer .sev { display: inline-flex; gap: 14px; flex-wrap: wrap; font-family: "IBM Plex Mono", monospace; font-size: 0.74rem; }
+  footer .sev span { display: inline-flex; align-items: center; gap: 6px; }
+  footer .sev i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+
+  @media (max-width: 860px) {
+    .shell { grid-template-columns: 1fr; gap: 20px; padding-top: 28px; }
+    nav.toc { position: static; border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; background: var(--surface); }
+    nav.toc .toc-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+    .phase, .spine li { grid-template-columns: 1fr; gap: 6px; }
+    .spine li::before { display: none; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    nav.toc a { transition: color .15s, background .15s, border-color .15s; }
+  }
+  a:focus-visible, nav.toc a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+</style>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="mark">
+      <svg class="bolt" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" fill="currentColor"/></svg>
+      Offensive-security orchestrator
+    </span>
+    <h1>Vajra <span class="accent">Field Guide</span></h1>
+    <p class="lede">An authorized-use, human-in-the-loop AI web-application penetration-testing orchestrator.</p>
+    <div class="principle">
+      <b>LLM proposes</b><span class="arrow">→</span> policy classifies risk
+      <span class="arrow">→</span> scope + SSRF check <span class="arrow">→</span> <b>human approval</b>
+      <span class="arrow">→</span> sandboxed tool <span class="arrow">→</span> deterministic parse
+      <span class="arrow">→</span> <b>sealed evidence</b>
+    </div>
+    <div class="warn">
+      <span aria-hidden="true">⚠</span>
+      <div><b>Authorized use only.</b> Vajra refuses any target that isn't explicitly in scope. Test only systems you own or have written permission to assess.</div>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="toc" aria-label="Contents">
+    <p class="toc-label">Contents</p>
+    <div class="toc-cols">
+      <a href="#principle"><span class="n">01</span>Principle</a>
+      <a href="#spine"><span class="n">02</span>Guarded spine</a>
+      <a href="#flow"><span class="n">03</span>Assessment flow</a>
+      <a href="#modes"><span class="n">04</span>Scan modes</a>
+      <a href="#tools"><span class="n">05</span>The 15 tools</a>
+      <a href="#setup"><span class="n">06</span>Setup</a>
+      <a href="#app"><span class="n">07</span>Desktop app</a>
+      <a href="#cli"><span class="n">08</span>CLI</a>
+      <a href="#safety"><span class="n">09</span>Safety model</a>
+      <a href="#trouble"><span class="n">10</span>Troubleshooting</a>
+      <a href="#limits"><span class="n">11</span>Limitations</a>
+    </div>
+  </nav>
+
+  <main>
+    <section id="principle">
+      <p class="eyebrow">Core principle</p>
+      <h2>The model decides what. Code decides how, and whether.</h2>
+      <p class="kicker">An LLM — or a fixed pipeline — only <em>proposes</em> tool calls. Deterministic, Docker-sandboxed code enforces every gate before anything runs, and model output never reaches a shell directly. Two invariants make this safe:</p>
+      <div class="cards">
+        <div class="card">
+          <div class="ct">Guards are code, not prompts</div>
+          <p>Scope, SSRF, approval and sandboxing are hard code invariants in <code>core/executor.py</code> — not guardrails the model is asked to respect.</p>
+        </div>
+        <div class="card">
+          <div class="ct">No Exploit, No Report</div>
+          <p>A scanner hit is only a <em>candidate</em>. It becomes a confirmed finding only when Vajra independently reproduces it with evidence. It never auto-marks false positives.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="spine">
+      <p class="eyebrow">The guarded spine</p>
+      <h2>Every tool call passes seven gates</h2>
+      <p class="kicker">Each step below is written to a tamper-evident, hash-chained audit log — the record that makes a Vajra report trustworthy as an engagement artifact.</p>
+      <ol class="spine">
+        <li><div><span class="st">Registry lookup</span><span class="sd">Only registered tools exist — the model can't invent shell commands. <code>tools/registry.py</code></span></div></li>
+        <li><div><span class="st">Scope check</span><span class="sd">The target host must be explicitly in scope — deny by default. <code>safety/scope.py</code></span></div></li>
+        <li><div><span class="st">SSRF guard</span><span class="sd">Blocks private / loopback / link-local / cloud-metadata IPs; lab mode relaxes private ranges only. <code>safety/ssrf.py</code></span></div></li>
+        <li><div><span class="st">Approval gate</span><span class="sd">Passive tools auto-run; active tools need a human decision unless YOLO is set for a lab you own. <code>safety/policy.py</code></span></div></li>
+        <li><div><span class="st">Docker sandbox</span><span class="sd">Ephemeral container: <code>--rm</code>, drop all caps, read-only rootfs, capped CPU/mem/PIDs, timeout + kill. <code>sandbox/docker_exec.py</code></span></div></li>
+        <li><div><span class="st">Deterministic parse</span><span class="sd">Tool output is parsed by code into normalized findings — the model doesn't read raw output. <code>tools/parsers.py</code></span></div></li>
+        <li><div><span class="st">Sealed evidence</span><span class="sd">A hash-chained audit entry; any later edit breaks the chain and is detectable. <code>safety/audit.py</code></span></div></li>
+      </ol>
+    </section>
+
+    <section id="flow">
+      <p class="eyebrow">Assessment flow</p>
+      <h2>Recon to report, in six phases</h2>
+      <div class="flow">
+        <div class="phase"><span class="pname">Recon</span><span class="ptools"><code>httpx</code> · <code>whatweb</code> · <code>wafw00f</code> · <code>nmap</code> · <code>subfinder</code> — fingerprint &amp; map the attack surface</span></div>
+        <div class="phase"><span class="pname">Discovery</span><span class="ptools"><code>katana</code> crawl + <code>ZAP AJAX spider</code> — browser-render the app to find endpoints, including SPA APIs</span></div>
+        <div class="phase"><span class="pname">Scan</span><span class="ptools"><code>nuclei</code> · <code>nikto</code> · <code>zap</code> / <code>burp</code> — surface candidate findings</span></div>
+        <div class="phase"><span class="pname">Exploit</span><span class="ptools"><code>sqlmap</code> · <code>dalfox</code> · <code>wpscan</code> — inject-test discovered parameters</span></div>
+        <div class="phase"><span class="pname">Validate</span><span class="ptools">Independent reproduction — a candidate is promoted to <strong>confirmed</strong> only on real proof</span></div>
+        <div class="phase"><span class="pname">Report</span><span class="ptools">Markdown / PDF / DOCX — confirmed findings with evidence; candidates in an appendix</span></div>
+      </div>
+      <div class="callout"><b>Why discovery matters.</b> Single-page apps build their API calls in JavaScript at runtime, so plain crawlers see nothing. ZAP's AJAX spider renders the app in a real browser and captures the hidden API endpoints (e.g. <code>/rest/products/search?q=</code>) that then get inject-tested.</div>
+    </section>
+
+    <section id="modes">
+      <p class="eyebrow">Scan modes</p>
+      <h2>Three ways to drive the flow</h2>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Mode</th><th>Who chooses the tools</th><th>Requires</th></tr></thead>
+          <tbody>
+            <tr><td><strong>AI-driven</strong> <code>assess</code></td><td>The LLM plans PLAN → ACT → OBSERVE, picking tools per target and reasoning about results.</td><td>API key or local Ollama + Docker</td></tr>
+            <tr><td><strong>Direct scan</strong></td><td>A fixed pipeline: httpx → whatweb → nuclei → nikto → validate.</td><td>Docker only — <strong>no key</strong></td></tr>
+            <tr><td><strong>Deep scan</strong></td><td>Direct <em>plus</em> discovery (katana + ZAP AJAX) → sqlmap / dalfox on each endpoint → validate.</td><td>Docker (+ ZAP daemon) — <strong>no key</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tools">
+      <p class="eyebrow">Toolbox</p>
+      <h2>Fifteen integrated tools</h2>
+      <p class="kicker">Each runs Dockerized (or via API for the DAST engines), with a deterministic parser and a risk level that drives the approval gate.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Tool</th><th>Phase</th><th>Purpose</th><th>Risk</th></tr></thead>
+          <tbody>
+            <tr><td><code>nmap</code></td><td>Recon</td><td>Port &amp; service scan</td><td><span class="risk med">Medium</span></td></tr>
+            <tr><td><code>subfinder</code></td><td>Recon</td><td>Passive subdomain enumeration</td><td><span class="risk safe">Safe</span></td></tr>
+            <tr><td><code>katana</code></td><td>Recon</td><td>Crawl to map endpoints</td><td><span class="risk low">Low</span></td></tr>
+            <tr><td><code>httpx</code></td><td>Fingerprint</td><td>Probe status, title, server, tech</td><td><span class="risk safe">Safe</span></td></tr>
+            <tr><td><code>whatweb</code></td><td>Fingerprint</td><td>Identify CMS / frameworks</td><td><span class="risk safe">Safe</span></td></tr>
+            <tr><td><code>wafw00f</code></td><td>Fingerprint</td><td>Detect a Web Application Firewall</td><td><span class="risk safe">Safe</span></td></tr>
+            <tr><td><code>nuclei</code></td><td>Scan</td><td>Template-based vuln scan (~10.6k)</td><td><span class="risk med">Medium</span></td></tr>
+            <tr><td><code>nikto</code></td><td>Scan</td><td>Server misconfig / dangerous files</td><td><span class="risk med">Medium</span></td></tr>
+            <tr><td><code>zap</code></td><td>Scan (DAST)</td><td>OWASP ZAP — free default engine</td><td><span class="risk med">Medium</span></td></tr>
+            <tr><td><code>burp</code></td><td>Scan (DAST)</td><td>Burp Suite Pro via REST API (licensed)</td><td><span class="risk med">Medium</span></td></tr>
+            <tr><td><code>sqlmap</code></td><td>Exploit</td><td>SQL injection — CWE-89</td><td><span class="risk high">High</span></td></tr>
+            <tr><td><code>dalfox</code></td><td>Exploit</td><td>Cross-site scripting — CWE-79</td><td><span class="risk high">High</span></td></tr>
+            <tr><td><code>wpscan</code></td><td>Exploit</td><td>WordPress core / plugin / theme vulns</td><td><span class="risk med">Medium</span></td></tr>
+            <tr><td><code>testssl</code></td><td>Exploit</td><td>TLS / SSL configuration analysis</td><td><span class="risk low">Low</span></td></tr>
+            <tr><td><code>gobuster</code></td><td>Exploit</td><td>Directory / file brute-force</td><td><span class="risk med">Medium</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="setup">
+      <p class="eyebrow">Setup</p>
+      <h2>Installation &amp; environment</h2>
+      <p class="kicker">Docker is required only for live tool runs — the desktop app, offline demo, tests, and reports work without it.</p>
+      <div class="term">
+        <div class="term-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="tt">python + docker</span></div>
+<pre><code><span class="c"># Python deps (enable Windows Long Path support first if PySide6/litellm fail)</span>
+<span class="p">python</span> -m pip install pydantic litellm PySide6 langgraph mcp httpx \
+  zaproxy playwright reportlab python-docx keyring jinja2 sqlmodel
+
+<span class="c"># The assessment network + tool images (once)</span>
+<span class="p">docker</span> network create vajra-net
+<span class="p">docker</span> pull projectdiscovery/httpx projectdiscovery/nuclei instrumentisto/nmap \
+  secsi/sqlmap hahwul/dalfox secsi/whatweb alpine/nikto <span class="c"># … and the rest</span>
+<span class="p">docker</span> run --rm -v vajra-nuclei-home:/root projectdiscovery/nuclei -update-templates
+
+<span class="c"># A ZAP daemon for Deep-scan AJAX discovery</span>
+<span class="p">docker</span> run -d --name vajrazap --network vajra-net -p 8090:8080 zaproxy/zap-stable \
+  zap.sh -daemon -host 0.0.0.0 -port 8080 -config api.key=vajra \
+  -config api.addrs.addr.name=<span class="f">'.*'</span> -config api.addrs.addr.regex=true</code></pre>
+      </div>
+    </section>
+
+    <section id="app">
+      <p class="eyebrow">Desktop app</p>
+      <h2>Running an assessment</h2>
+      <p class="kicker">Launch <code>Vajra.exe</code> or <code>python -m vajra ui</code>, then on <strong>New Assessment</strong>:</p>
+      <ol class="steps">
+        <li><strong>Target URL</strong> — the URL to test. For a local lab, address it by its <em>container name</em> on the tool network (e.g. <code>http://juiceshop:3000</code>), not <code>localhost</code>.</li>
+        <li><strong>Scope host</strong> — the hostname that must be in scope. It has to match the target's host, or the scope gate refuses the run.</li>
+        <li>Tick a mode — <strong>Direct scan</strong> (real tools, no key) or <strong>Deep scan</strong> (adds discovery + injection; implies Direct).</li>
+        <li>Tick <strong>Lab mode</strong> for private / container targets, and <strong>YOLO</strong> to auto-approve active tools (otherwise each pops an approval card).</li>
+        <li><strong>Start</strong> — the Activity tab streams live tool status, Findings fills in, and Reports exports Markdown / PDF / DOCX.</li>
+      </ol>
+      <div class="callout"><b>Settings</b> holds the Burp and OWASP ZAP integrations (API URL + key), stored in the OS keychain and loaded automatically — so Deep scan finds its ZAP daemon with no per-run setup.</div>
+    </section>
+
+    <section id="cli">
+      <p class="eyebrow">Command line</p>
+      <h2>CLI reference</h2>
+      <div class="term">
+        <div class="term-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="tt">vajra</span></div>
+<pre><code><span class="p">python</span> -m vajra doctor              <span class="c"># environment + resolved-tool check</span>
+<span class="p">python</span> -m vajra demo --yolo --lab   <span class="c"># offline scripted pipeline (no Docker/key)</span>
+<span class="p">python</span> -m vajra eval               <span class="c"># validator regression gate (offline)</span>
+<span class="p">python</span> -m vajra ui                 <span class="c"># launch the desktop app</span>
+<span class="p">python</span> -m vajra mcp-serve --server web   <span class="c"># expose tools over MCP</span>
+
+<span class="c"># Real LLM-driven assessment (Docker + a key, or a local Ollama model):</span>
+<span class="p">python</span> -m vajra assess --target http://juiceshop:3000 --target-host juiceshop \
+  --lab --yolo --report run.pdf
+<span class="c">#   free local model:   --model ollama/&lt;name&gt;      (no key)</span>
+<span class="c">#   authenticated scan: --auth-header </span><span class="f">"Authorization: Bearer &lt;token&gt;"</span>
+<span class="c">#   resumable session:  --session-db sessions.db</span></code></pre>
+      </div>
+    </section>
+
+    <section id="safety">
+      <p class="eyebrow">Safety model</p>
+      <h2>What keeps it in bounds</h2>
+      <div class="cards">
+        <div class="card"><div class="ct">Scope is deny-by-default</div><p>A host not listed in scope is refused, always — the most common way an assessment pivots out of bounds.</p></div>
+        <div class="card"><div class="ct">SSRF guard</div><p>Blocks internal ranges and cloud-metadata endpoints even when a target is lexically in scope. Metadata is blocked even in lab mode.</p></div>
+        <div class="card"><div class="ct">Human-in-the-loop</div><p>Every active action needs a human decision unless YOLO is set for a lab you own.</p></div>
+        <div class="card"><div class="ct">Ephemeral sandbox</div><p>Every tool runs in a throwaway container with no host access, bounded resources, and a hard timeout.</p></div>
+        <div class="card"><div class="ct">Secrets stay secret</div><p>API keys and auth tokens never enter source, the audit log, or model prompts.</p></div>
+        <div class="card"><div class="ct">Evidence-driven</div><p>Only reproduced, evidence-backed findings are reportable — candidates are quarantined in an appendix.</p></div>
+      </div>
+    </section>
+
+    <section id="trouble">
+      <p class="eyebrow">Troubleshooting</p>
+      <h2>Common issues</h2>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Symptom</th><th>Cause &amp; fix</th></tr></thead>
+          <tbody>
+            <tr><td><code>scope: host does not match…</code></td><td>Scope host ≠ target host. Set <strong>Scope host</strong> to the target's hostname — they must match.</td></tr>
+            <tr><td>Scan finds nothing against a lab</td><td>Tool containers can't reach <code>localhost</code>. Address the lab by its container name on <code>vajra-net</code> and tick <strong>Lab mode</strong>.</td></tr>
+            <tr><td><code>ZAP discovered 0 URLs</code></td><td>ZAP wasn't ready — it boots slowly (~1–2 min) and is memory-hungry (can exit 255). Recreate it and wait ~30s.</td></tr>
+            <tr><td>Lab returns empty mid-scan</td><td>Juice Shop crashes under load (exit 139): <code>docker start juiceshop</code>.</td></tr>
+            <tr><td><code>litellm has no attribute 'completion'</code></td><td>Half-installed litellm. Delete <code>site-packages/litellm</code> + <code>dist-info</code>, then reinstall. Direct/Deep scan don't use it.</td></tr>
+            <tr><td><code>docker daemon: NOT reachable</code></td><td>Start Docker Desktop. Not needed for demo / tests / UI — only live tool runs.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="limits">
+      <p class="eyebrow">Limitations</p>
+      <h2>What automated scanning can and can't find</h2>
+      <p class="kicker">Vajra excels at <strong>injection, misconfiguration, exposed files and services, known CVEs, and TLS issues</strong> — anything a tool can detect and reproduce. It will <strong>not</strong> automatically find <strong>business-logic flaws</strong> — broken access control, IDOR, JWT forgery, privilege escalation. No automated scanner does; those need human or AI reasoning. The ways to go deeper:</p>
+      <div class="cards">
+        <div class="card"><span class="tag">Unlock 01</span><div class="ct" style="margin-top:6px">Authenticated scanning</div><p>Test behind the login wall — inject a session token into every request and probe with <code>--auth-header</code>.</p></div>
+        <div class="card"><span class="tag">Unlock 02</span><div class="ct" style="margin-top:6px">AI-driven mode</div><p>The LLM reasons about application logic and chains steps — with a funded key or a free local Ollama model.</p></div>
+        <div class="card"><span class="tag">Unlock 03</span><div class="ct" style="margin-top:6px">Human review</div><p>The human-in-the-loop is the point — an analyst stays in control at every critical step.</p></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Vajra — authorized-use AI pentest orchestrator · evidence-driven · reproducible · secure by design</span>
+    <span class="sev">
+      <span><i style="background:var(--crit)"></i>Critical</span>
+      <span><i style="background:var(--high)"></i>High</span>
+      <span><i style="background:var(--med)"></i>Medium</span>
+      <span><i style="background:var(--low)"></i>Low</span>
+      <span><i style="background:var(--info)"></i>Info</span>
+    </span>
+  </div>
+</footer>
